@@ -1,4 +1,8 @@
 import sys
 
 print(sys.version)
-print("hello world")
+h = "hello"
+spave = " "
+w = "world"
+
+print(h + spave + w)

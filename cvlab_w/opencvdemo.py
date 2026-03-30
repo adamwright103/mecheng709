@@ -1,24 +1,25 @@
 import cv2
 
 def main():
-    # 1. Load the image
-    # Replace 'input.jpg' with the path to your actual image file
     input_path = 'macaw.jpg'
-    img = cv2.imread(input_path)
-
-    # Check if the image was loaded correctly
-    if img is None:
+    img_in = cv2.imread(input_path)
+    if img_in is None:
         print(f"Error: Could not find or open {input_path}")
         return
 
-    # 2. Invert all bits
-    # The ~ operator in Python/NumPy performs a bitwise NOT operation
-    # (0 becomes 255, 1 becomes 254, etc., for 8-bit images)
-    inverted_img = ~img
+    img_inv = ~img_in
+    
+    x = 60
+    y = 1500
+    h = 1000
+    w = 1000
+    
+    img_crop = img_inv[y:y+h, x:x+w]
+    img_txt = cv2.putText(img_crop, 'Hello Macaw', (80, 50), cv2.FONT_HERSHEY_SIMPLEX, 1, (255,255,255), 2)
 
     # 3. Write the output image
-    output_path = 'output_inverted.jpg'
-    success = cv2.imwrite(output_path, inverted_img)
+    output_path = 'output.jpg'
+    success = cv2.imwrite(output_path, img_txt)
 
     if success:
         print(f"Success! Inverted image saved as {output_path}")
